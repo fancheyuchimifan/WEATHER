@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="由高德开放平台驱动的城市天气查询应用"
+    />
+    <title>风信 · 城市天气</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="grain"></div>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="风信天气首页">
+          <span class="brand-mark">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M11 25c2-7 7-11 13-11 7 0 12 4 14 11" />
+              <path d="M8 30h24c4 0 7 2 7 5s-3 5-6 5c-3 0-5-2-5-4" />
+              <path d="M12 24h18c3 0 5-2 5-4s-2-4-4-4" />
+            </svg>
+          </span>
+          <span>
+            <strong>风信</strong>
+            <small>WEATHER STUDIO</small>
+          </span>
+        </a>
+
+        <div class="topbar-actions">
+          <span class="source-pill">
+            <i></i>
+            高德天气数据
+          </span>
+          <button class="icon-button" id="settingsButton" aria-label="设置 API Key">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" />
+              <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">此刻的天空，正在写信给你</p>
+        <h1>今天，想去哪里看看？</h1>
+        <p class="intro-copy">搜索城市或区县，收下接下来四天的天气消息。</p>
+
+        <form class="search-box" id="searchForm">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="m16 16 4 4" />
+          </svg>
+          <label class="sr-only" for="cityInput">搜索城市或区县</label>
+          <input
+            id="cityInput"
+            name="city"
+            autocomplete="off"
+            placeholder="搜索城市或区县，例如：杭州、西湖区"
+            maxlength="50"
+          />
+          <button
+            class="location-button"
+            id="locationButton"
+            type="button"
+            aria-label="定位当前位置"
+            title="定位当前位置"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <circle cx="12" cy="12" r="8" />
+              <path d="M12 2V5M12 19v3M2 12h3M19 12h3" />
+            </svg>
+          </button>
+          <button class="search-button" type="submit">查看天气</button>
+        </form>
+
+        <div class="quick-cities" aria-label="热门城市">
+          <span>试试</span>
+          <button data-city="杭州">杭州</button>
+          <button data-city="上海">上海</button>
+          <button data-city="成都">成都</button>
+          <button data-city="广州">广州</button>
+        </div>
+      </section>
+
+      <section class="weather-layout" id="weatherContent" aria-live="polite">
+        <article class="current-card">
+          <div class="current-card-top">
+            <div>
+              <div class="location-line">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                <h2 id="cityName">杭州市</h2>
+                <span id="provinceName">浙江省</span>
+              </div>
+              <p class="report-time" id="reportTime">等待天气更新</p>
+            </div>
+            <div class="weather-art" id="weatherArt" aria-hidden="true">
+              <span class="sun"></span>
+              <span class="cloud cloud-back"></span>
+              <span class="cloud cloud-front"></span>
+            </div>
+          </div>
+
+          <div class="temperature-row">
+            <span class="temperature" id="temperature">--</span>
+            <span class="degree">°</span>
+            <div class="condition-block">
+              <strong id="condition">等待查询</strong>
+              <span id="temperatureRange">最高 --° · 最低 --°</span>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric">
+              <span class="metric-icon humidity-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3S6 10 6 15a6 6 0 0 0 12 0c0-5-6-12-6-12Z" />
+                </svg>
+              </span>
+              <span><small>空气湿度</small><strong id="humidity">--%</strong></span>
+            </div>
+            <div class="metric">
+              <span class="metric-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 8h10c2 0 3-1 3-3s-1-3-3-3c-1.5 0-2.5.8-2.8 2" />
+                  <path d="M3 12h15c2 0 3 1 3 3s-1 3-3 3c-1.5 0-2.5-.8-2.8-2" />
+                  <path d="M4 16h7" />
+                </svg>
+              </span>
+              <span><small>风向风力</small><strong id="wind">--</strong></span>
+            </div>
+            <div class="metric">
+              <span class="metric-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="8" />
+                  <path d="m15 9-2 5-5 2 2-5 5-2Z" />
+                </svg>
+              </span>
+              <span><small>舒适提示</small><strong id="comfort">--</strong></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="forecast-card">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">未来趋势</span>
+              <h2>接下来四天</h2>
+            </div>
+            <span class="updated-badge">每日更新</span>
+          </div>
+          <div class="forecast-list" id="forecastList">
+            <div class="forecast-placeholder"></div>
+            <div class="forecast-placeholder"></div>
+            <div class="forecast-placeholder"></div>
+            <div class="forecast-placeholder"></div>
+          </div>
+          <div class="trend-chart" id="trendChart" aria-label="未来温度趋势图"></div>
+        </article>
+      </section>
+
+      <div class="status-card" id="statusCard" hidden>
+        <span class="status-icon" id="statusIcon">!</span>
+        <div>
+          <strong id="statusTitle">还差最后一步</strong>
+          <p id="statusMessage">请配置高德 API Key 后开始查询。</p>
+        </div>
+        <button id="statusAction">配置 Key</button>
+      </div>
+
+      <footer>
+        <span>数据来自高德开放平台 · 实况天气以发布时间为准</span>
+        <span>风信 WEATHER STUDIO</span>
+      </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="modal-backdrop" id="settingsModal" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="closeModal" aria-label="关闭">×</button>
+        <div class="modal-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="8" cy="15" r="4" />
+            <path d="m11 12 8-8M16 7l2 2M14 9l2 2" />
+          </svg>
+        </div>
+        <span class="eyebrow">连接天气数据</span>
+        <h2 id="modalTitle">配置高德 Web 服务 Key</h2>
+        <p>
+          Key 只保存在当前浏览器，用于访问这台本地服务。也可以写入项目根目录的
+          <code>.env</code> 文件。
+        </p>
+        <label for="apiKeyInput">高德 API Key</label>
+        <div class="key-input-wrap">
+          <input
+            id="apiKeyInput"
+            type="password"
+            autocomplete="off"
+            placeholder="粘贴 Web 服务 API Key"
+          />
+          <button id="toggleKey" type="button">显示</button>
+        </div>
+        <div class="modal-actions">
+          <button class="secondary-button" id="clearKey" type="button">清除本地 Key</button>
+          <button class="primary-button" id="saveKey" type="button">保存并查询</button>
+        </div>
+        <p class="modal-note">
+          请确保在高德控制台创建的是「Web 服务」类型，而不是 JS API 类型。
+        </p>
+      </section>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
